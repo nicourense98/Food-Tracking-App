@@ -1,96 +1,117 @@
-# Food Tracking App
+# Food Tracking App - MVP
 
-A personal food tracking application for iOS that monitors nutritional intake, integrates with Apple Health and Polar Flow for activity tracking, and provides real-time nutritional insights.
+A personal food tracking application for iOS that monitors nutritional intake, integrates with health data sources, and provides insights into dietary and exercise patterns.
 
-## MVP Features
+## Features (MVP)
 
-- **Barcode Scanning**: Scan food/supplement barcodes to automatically log nutrition data
-- **Daily Nutrition Tracking**: Monitor calories, protein, fat, saturated fat, sodium, and all micronutrients
-- **Customizable Goals**: Set personalized nutritional goals based on health profile (age, sex, height, weight, activity level)
-- **Daily Activity Tracking**: View calories burned from steps (Apple Health) and exercise (Polar Flow)
-- **Main Dashboard**: At-a-glance view of daily intake and calorie balance
-- **Calendar View**: See daily summaries across the year
-- **Cloud Storage**: All data synced to Firebase
-- **OAuth Integration**: Connect Apple Health and Polar Flow securely
+### Core Functionality
+- **Barcode Scanning**: Scan food barcodes to automatically log nutritional information
+- **Manual Entry**: Add custom food items with adjusted nutritional values
+- **Real-time Nutrient Tracking**: View daily intake of key nutrients and vitamins/minerals
+- **Calorie Deficit/Surplus Calculation**: Combine food intake with exercise and step data
+
+### Key Metrics (Dashboard)
+- Total Calories (consumed vs. goal)
+- Protein, Fat, Saturated Fat, Sodium intake with progress
+- Calorie Burn Breakdown (Steps vs. Exercise)
+- Quick view of all nutritional intake
+
+### Profile Management
+- Customizable health profile based on age, sex, height, weight, and activity level
+- Automatic RDA calculation for nutritional goals
+- Daily weight tracking that updates profile automatically
+- Unit toggle (Metric/Imperial)
+
+### Health Integrations
+- **Apple HealthKit**: Automatic step and calorie burn tracking
+- **Polar Flow**: Exercise data and activity type tracking (future phases)
+- Data stored in cloud (Firebase)
+
+### Data Management
+- Cloud storage via Firebase
+- Food database with source tracking (database vs. custom entries)
+- Editable nutrition values that persist for future use
 
 ## Tech Stack
 
-- **Frontend**: SwiftUI + Combine
+- **Frontend**: SwiftUI
+- **Backend**: Firebase (Firestore, Authentication)
 - **Barcode Scanning**: Vision Framework
-- **Backend**: Firebase (Firestore + Authentication)
-- **Barcode Database**: Multiple sources (Yuka, Suppco, OpenFoodFacts API)
-- **External APIs**: Apple HealthKit, Polar Flow API
+- **Health Data**: HealthKit
+- **Food Database**: Yuka API, Suppco API, OpenFoodFacts (TBD)
 
 ## Project Structure
 
 ```
-Food-Tracking-App/
-├── FoodTrackingApp/
-│   ├── App/
-│   │   └── FoodTrackingApp.swift
-│   ├── Models/
-│   │   ├── User.swift
-│   │   ├── NutritionData.swift
-│   │   ├── FoodEntry.swift
-│   │   └── ActivityEntry.swift
-│   ├── Views/
-│   │   ├── MainDashboard.swift
-│   │   ├── BarcodeScannerView.swift
-│   │   ├── ProfileSetupView.swift
-│   │   ├── CalendarView.swift
-│   │   └── DailyDetailView.swift
-│   ├── ViewModels/
-│   │   ├── AuthViewModel.swift
-│   │   ├── NutritionViewModel.swift
-│   │   ├── ScannerViewModel.swift
-│   │   └── ActivityViewModel.swift
-│   ├── Services/
-│   │   ├── FirebaseService.swift
-│   │   ├── BarcodeService.swift
-│   │   ├── HealthKitService.swift
-│   │   ├── PolarFlowService.swift
-│   │   └── NutritionCalculatorService.swift
-│   ├── Utilities/
-│   │   ├── Constants.swift
-│   │   ├── Extensions.swift
-│   │   └── UnitConverter.swift
-│   └── Resources/
-│       └── Assets.xcassets
-└── FoodTrackingApp.xcodeproj
+FoodTrackingApp/
+├── App/
+│   └── FoodTrackingApp.swift
+├── Managers/
+│   ├── AuthenticationManager.swift
+│   ├── ProfileManager.swift
+│   ├── NutritionManager.swift
+│   ├── BarcodeScanner.swift
+│   ├── FoodDatabaseManager.swift
+│   └── HealthKitManager.swift
+└── Views/
+    ├── MainTabView.swift
+    ├── DashboardView.swift
+    ├── BarcodeScannerView.swift
+    ├── FoodDetailsView.swift
+    ├── CalendarView.swift
+    ├── SettingsView.swift
+    └── LoginView.swift
 ```
 
-## Setup Instructions
+## Getting Started
 
 ### Prerequisites
-- Xcode 15+
+- Xcode 14+
 - iOS 15.0+
-- CocoaPods for dependency management
-- Firebase project setup
-- Yuka/Suppco API keys (optional for enhanced barcode data)
+- CocoaPods
 
 ### Installation
 
-1. Clone the repository
-2. Run `pod install` to install dependencies
-3. Configure Firebase:
-   - Add `GoogleService-Info.plist` to the Xcode project
-4. Configure API keys in `Constants.swift`
-5. Build and run the app
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/nicourense98/Food-Tracking-App.git
+   cd Food-Tracking-App
+   ```
 
-## Dependencies
+2. Install dependencies:
+   ```bash
+   pod install
+   ```
 
-```
-- Firebase/Auth
-- Firebase/Firestore
-- Firebase/Analytics
-- Alamofire (for API requests)
-```
+3. Open the workspace:
+   ```bash
+   open FoodTrackingApp.xcworkspace
+   ```
 
-## Next Steps (Post-MVP)
+4. Configure Firebase:
+   - Add your `GoogleService-Info.plist` to the project
+   - Update the bundle identifier in Xcode
 
-- Graph visualizations (daily, weekly, monthly, yearly trends)
-- Graph filtering and custom date ranges
-- Enhanced barcode database fallbacks
-- Meal planning and suggestions
-- Data export functionality
-- Widget support
+5. Build and run on an iOS device or simulator
+
+## Next Phases
+
+- **Phase 2**: Calendar and graph visualizations with filtering
+- **Phase 3**: Polar Flow integration for exercise tracking
+- **Phase 4**: Enhanced food database with multi-source queries
+- **Phase 5**: Detailed analytics and trend analysis
+- **Phase 6**: Push notifications for goal reminders
+
+## Notes
+
+- This app is designed for personal use and cloud storage
+- All health data is private and stored in Firebase under your user ID
+- Barcode scanning requires camera permissions
+- HealthKit integration requires explicit user authorization
+
+## Future Considerations
+
+- Implement actual barcode database API integrations
+- Complete Polar Flow OAuth flow
+- Add comprehensive error handling and logging
+- Performance optimization for large datasets
